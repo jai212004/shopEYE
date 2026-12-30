@@ -12,7 +12,7 @@ public class Main {
         if(camera.isOpened()){
             System.out.println("camera opened");
         }else{
-            System.out.println("camera closed");
+            System.out.println("camera failed");
         }
     }
 }
