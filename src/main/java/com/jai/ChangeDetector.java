@@ -2,6 +2,7 @@ package com.jai;
 
 import org.opencv.core.Core;
 import org.opencv.core.Mat;
+import org.opencv.imgcodecs.Imgcodecs;
 import org.opencv.imgproc.Imgproc;
 
 public class ChangeDetector {
@@ -19,9 +20,11 @@ public class ChangeDetector {
             Imgproc.threshold(diff , diff , 25 , 255 , Imgproc.THRESH_BINARY);
             int changed = Core.countNonZero(diff);
             long total = diff.total();
-            double percent = ((double) changed /total)*100;
+            double percent = ((double) changed /total)*100.0;
             System.out.println(percent);
-            return false;
+            Imgcodecs.imwrite("diff.jpg" , diff);
+            previous = gray;
+            return percent>2.0;
         }
     }
 }
