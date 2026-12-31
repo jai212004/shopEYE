@@ -1,5 +1,6 @@
 package com.jai;
 
+import org.opencv.core.Core;
 import org.opencv.core.Mat;
 import org.opencv.imgproc.Imgproc;
 
@@ -9,10 +10,12 @@ public class ChangeDetector {
         Mat gray = new Mat();
         if(previous==null){
             previous = current.clone();
+            Imgproc.cvtColor(previous , previous , Imgproc.COLOR_BGR2GRAY);
             return false;
         }else{
             Imgproc.cvtColor(current , gray , Imgproc.COLOR_BGR2GRAY);
-
+            Mat diff = new Mat();
+            Core.absdiff(previous , gray , diff);
         }
     }
 }
