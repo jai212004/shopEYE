@@ -5,7 +5,7 @@ import org.opencv.videoio.VideoCapture;
 public class FrameGrabber {
     private VideoCapture videoCapture;
 
-    public FrameGrabber(int i) {
-        this.videoCapture = new VideoCapture(i);
+    public FrameGrabber(int cameraIndex) {
+        this.videoCapture = new VideoCapture(cameraIndex);
     }
 }
