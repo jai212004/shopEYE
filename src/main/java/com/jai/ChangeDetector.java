@@ -16,6 +16,8 @@ public class ChangeDetector {
             Imgproc.cvtColor(current , gray , Imgproc.COLOR_BGR2GRAY);
             Mat diff = new Mat();
             Core.absdiff(previous , gray , diff);
+            Imgproc.threshold(diff , diff , 25 , 255 , Imgproc.THRESH_BINARY);
+            return false;
         }
     }
 }
