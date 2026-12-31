@@ -12,18 +12,19 @@ public class Main {
     public static void main(String[] args) throws InterruptedException {
         OpenCV.loadLocally();
         System.out.println("OpenCV " + Core.VERSION);
-        VideoCapture camera = new VideoCapture(0);
-        if(camera.isOpened()){
+        FrameGrabber frameGrabber = new FrameGrabber(0);
+
+        if(frameGrabber.isOpened()){
             Mat mat = new Mat();
            while (true){
-               if(!camera.read(mat)){
+               if(!frameGrabber.grab(mat)){
                    break;
                }
                Imgcodecs.imwrite("jai.jpg" , mat);
                System.out.println("img saved");
                Thread.sleep(10_000);
            }
-           camera.release();
+           frameGrabber.release();
         }else{
             System.out.println("camera failed");
         }
