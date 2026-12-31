@@ -17,6 +17,10 @@ public class ChangeDetector {
             Mat diff = new Mat();
             Core.absdiff(previous , gray , diff);
             Imgproc.threshold(diff , diff , 25 , 255 , Imgproc.THRESH_BINARY);
+            int changed = Core.countNonZero(diff);
+            long total = diff.total();
+            double percent = ((double) changed /total)*100;
+            System.out.println(percent);
             return false;
         }
     }
