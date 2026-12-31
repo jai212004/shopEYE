@@ -1,5 +1,7 @@
 package com.jai;
 
+import org.opencv.core.Mat;
+import org.opencv.imgcodecs.Imgcodecs;
 import org.opencv.videoio.VideoCapture;
 
 public class FrameGrabber {
@@ -7,5 +9,13 @@ public class FrameGrabber {
 
     public FrameGrabber(int cameraIndex) {
         this.videoCapture = new VideoCapture(cameraIndex);
+    }
+
+    public boolean isOpened(){
+        return videoCapture.isOpened();
+    }
+
+    public boolean grab(Mat mat){
+        return videoCapture.read(mat);
     }
 }
