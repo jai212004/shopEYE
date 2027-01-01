@@ -39,3 +39,5 @@ build/
 *.jpg
 *.png
 *.jpeg
+*.onnx
+*.pt
