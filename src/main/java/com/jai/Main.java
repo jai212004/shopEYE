@@ -35,6 +35,6 @@ public class Main {
 //        }else{
 //            System.out.println("camera failed");
 //        }
-        peopleCounter.count(mat1);
+        System.out.println(peopleCounter.count(mat1));
     }
 }

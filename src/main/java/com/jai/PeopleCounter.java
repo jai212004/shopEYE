@@ -21,8 +21,12 @@ public class PeopleCounter {
         net.setInput(blob);
         Mat output = net.forward();
         Mat table = output.reshape(1 , 84);
+        double max = -1.0;
         for(int i = 0 ; i < 8400 ; i++){
             double prob = table.get(4 , i)[0];
+            if(prob>max){
+                max = prob;
+            }
             if(prob>0.5){
                 count++;
             }
