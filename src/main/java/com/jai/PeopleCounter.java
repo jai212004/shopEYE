@@ -7,6 +7,6 @@ public class PeopleCounter {
     private Net net;
 
     public PeopleCounter(String modelPth) {
-        Dnn.readNetFromONNX(modelPth);
+        this.net = Dnn.readNetFromONNX(modelPth);
     }
 }
