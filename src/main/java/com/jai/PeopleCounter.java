@@ -29,8 +29,13 @@ public class PeopleCounter {
             }
             if(prob>0.5){
                 count++;
+                double cx = table.get(0, i)[0];
+                double cy = table.get(1, i)[0];
+                double w = table.get(2, i)[0];
+                double h = table.get(3, i)[0];
             }
         }
+        System.out.println(max);
         return count;
     }
 }
