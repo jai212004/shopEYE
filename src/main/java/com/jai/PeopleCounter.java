@@ -61,6 +61,14 @@ public class PeopleCounter {
         matOfFloat.fromList(scores);
         MatOfInt indices = new MatOfInt();
         Dnn.NMSBoxes(boxesMat , matOfFloat , 0.5f , 0.45f , indices);
+        int[] kept = indices.toArray();
+        for (int k : kept) {
+            Rect2d b = boxes.get(k);
+            double realX = (b.x - padleft) / scale;
+            double realY = (b.y - padtop) / scale;
+            double realW = b.width / scale;
+            double realH = b.height / scale;
+        }
         System.out.println(max);
         return (int)indices.total();
     }
