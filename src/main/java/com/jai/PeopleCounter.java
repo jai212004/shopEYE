@@ -1,9 +1,6 @@
 package com.jai;
 
-import org.opencv.core.Mat;
-import org.opencv.core.Rect2d;
-import org.opencv.core.Scalar;
-import org.opencv.core.Size;
+import org.opencv.core.*;
 import org.opencv.dnn.Dnn;
 import org.opencv.dnn.Net;
 import org.opencv.imgcodecs.Imgcodecs;
@@ -45,6 +42,10 @@ public class PeopleCounter {
                 scores.add((float)prob);
             }
         }
+        MatOfRect2d boxesMat = new MatOfRect2d();
+        boxesMat.fromList(boxes);
+        MatOfFloat matOfFloat = new MatOfFloat();
+        matOfFloat.fromList(scores);
         System.out.println(max);
         return count;
     }
