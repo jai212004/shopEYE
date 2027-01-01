@@ -11,7 +11,7 @@ public class Main {
         OpenCV.loadLocally();
         System.out.println("OpenCV " + Core.VERSION);
         ChangeDetector changeDetector = new ChangeDetector();
-        PeopleCounter peopleCounter = new PeopleCounter("/Users/jaianmol/Movies/shopEYE/yolov8n.onnx")
+        PeopleCounter peopleCounter = new PeopleCounter("/Users/jaianmol/Movies/shopEYE/yolov8n.onnx");
         FrameGrabber frameGrabber = new FrameGrabber(0);
         if(frameGrabber.isOpened()){
             Mat mat = new Mat();
