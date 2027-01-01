@@ -22,7 +22,7 @@ public class ChangeDetector {
             long total = diff.total();
             double percent = ((double) changed /total)*100.0;
             System.out.println(percent);
-            Imgcodecs.imwrite("diff.jpg" , diff);
+//            Imgcodecs.imwrite("diff.jpg" , diff);
             previous = gray;
             return percent>2.0;
         }
