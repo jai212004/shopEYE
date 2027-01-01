@@ -14,11 +14,19 @@ public class Main {
         FrameGrabber frameGrabber = new FrameGrabber(0);
         if(frameGrabber.isOpened()){
             Mat mat = new Mat();
+            int streak = 0;
            while (true){
                if(!frameGrabber.grab(mat)){
                    break;
                }
-               System.out.println(changeDetector.hasChanged(mat));
+               if(changeDetector.hasChanged(mat)){
+                   streak++;
+                   if (streak==2){
+                       System.out.println("change");
+                   }
+               }else{
+                   streak=0;
+               }
                Thread.sleep(1_000);
            }
            frameGrabber.release();
