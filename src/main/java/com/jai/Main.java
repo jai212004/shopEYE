@@ -13,12 +13,12 @@ public class Main {
         ChangeDetector changeDetector = new ChangeDetector();
         PeopleCounter peopleCounter = new PeopleCounter("/Users/jaianmol/Movies/shopEYE/yolov8n.onnx");
         FrameGrabber frameGrabber = new FrameGrabber(0);
-        Mat mat1 = Imgcodecs.imread("/Users/jaianmol/Movies/WhatsApp Unknown 2026-12-31 at 16.21.53/shop2.jpeg");
+        Mat mat1 = Imgcodecs.imread("/Users/jaianmol/Downloads/ctchat/IMG_1000222100.png");
         Mat camFrame = new Mat();
-        for (int i = 0; i < 5; i++) {
-            frameGrabber.grab(camFrame);
-        }
-        System.out.println(peopleCounter.count(camFrame));
+//        for (int i = 0; i < 5; i++) {
+//            frameGrabber.grab(camFrame);
+//        }
+//        System.out.println(peopleCounter.count(camFrame));
 //        if(frameGrabber.isOpened()){
 //            Mat mat = new Mat();
 //            int streak = 0;

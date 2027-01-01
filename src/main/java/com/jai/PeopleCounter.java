@@ -26,9 +26,12 @@ public class PeopleCounter {
         System.out.println(resized.cols());
         System.out.println(resized.rows());
         Mat padded = new Mat();
-        Core.copyMakeBorder(resized , padded , 640-newHeight , 0 , 640-newWidth, 0 , Core.BORDER_CONSTANT, new Scalar(114 , 114 , 114));
+        int padtop = 640-newHeight;
+        int padleft = 640-newWidth;
+        Core.copyMakeBorder(resized , padded , padtop , 0 , padleft, 0 , Core.BORDER_CONSTANT, new Scalar(114 , 114 , 114));
         int count = 0;
         Mat blob = Dnn.blobFromImage(padded , 1.0/255 , new Size(640 , 640), new Scalar(0 , 0 , 0) , true , false);
+        Imgcodecs.imwrite("padded.jpg", padded);
         net.setInput(blob);
         Mat output = net.forward();
         Mat table = output.reshape(1 , 84);
