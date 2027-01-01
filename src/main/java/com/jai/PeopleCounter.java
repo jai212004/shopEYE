@@ -46,7 +46,9 @@ public class PeopleCounter {
         boxesMat.fromList(boxes);
         MatOfFloat matOfFloat = new MatOfFloat();
         matOfFloat.fromList(scores);
+        MatOfInt indices = new MatOfInt();
+        Dnn.NMSBoxes(boxesMat , matOfFloat , 0.5f , 0.45f , indices);
         System.out.println(max);
-        return count;
+        return (int)indices.total();
     }
 }
