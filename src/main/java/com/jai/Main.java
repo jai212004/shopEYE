@@ -11,35 +11,35 @@ public class Main {
         OpenCV.loadLocally();
         System.out.println("OpenCV " + Core.VERSION);
         ChangeDetector changeDetector = new ChangeDetector();
-        PeopleCounter peopleCounter = new PeopleCounter("/Users/jaianmol/Movies/shopEYE/yolov8n.onnx");
+        PeopleCounter peopleCounter = new PeopleCounter("/Users/jaianmol/Movies/shopEYE/yolov8s.onnx");
         FrameGrabber frameGrabber = new FrameGrabber(0);
-        Mat mat1 = Imgcodecs.imread("/Users/jaianmol/Downloads/ctchat/IMG_1000222100.png");
+        Mat mat1 = Imgcodecs.imread("/Users/jaianmol/Movies/WhatsApp Unknown 2026-12-31 at 16.21.53/WhatsApp Image 2027-01-01 at 16.46.45.jpeg");
         Mat camFrame = new Mat();
-//        for (int i = 0; i < 5; i++) {
-//            frameGrabber.grab(camFrame);
-//        }
-//        System.out.println(peopleCounter.count(camFrame));
-//        if(frameGrabber.isOpened()){
-//            Mat mat = new Mat();
-//            int streak = 0;
-//           while (true){
-//               if(!frameGrabber.grab(mat)){
-//                   break;
-//               }
-//               if(changeDetector.hasChanged(mat)){
-//                   streak++;
-//                   if (streak==2){
-//                       System.out.println("change");
-//                   }
-//               }else{
-//                   streak=0;
-//               }
-//               Thread.sleep(1_000);
-//           }
-//           frameGrabber.release();
-//        }else{
-//            System.out.println("camera failed");
-//        }
+        for (int i = 0; i < 5; i++) {
+            frameGrabber.grab(camFrame);
+        }
+        System.out.println(peopleCounter.count(camFrame));
+        if(frameGrabber.isOpened()){
+            Mat mat = new Mat();
+            int streak = 0;
+           while (true){
+               if(!frameGrabber.grab(mat)){
+                   break;
+               }
+               if(changeDetector.hasChanged(mat)){
+                   streak++;
+                   if (streak==2){
+                       System.out.println("change");
+                   }
+               }else{
+                   streak=0;
+               }
+               Thread.sleep(1_000);
+           }
+           frameGrabber.release();
+        }else{
+            System.out.println("camera failed");
+        }
         System.out.println(peopleCounter.count(mat1));
     }
 }

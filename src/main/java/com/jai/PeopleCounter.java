@@ -23,8 +23,6 @@ public class PeopleCounter {
         int newHeight = (int) Math.round(frame.rows()*scale);
         Mat resized = new Mat();
         Imgproc.resize(frame , resized , new Size(newWidth , newHeight));
-        System.out.println(resized.cols());
-        System.out.println(resized.rows());
         Mat padded = new Mat();
         int padtop = 640-newHeight;
         int padleft = 640-newWidth;
@@ -43,7 +41,7 @@ public class PeopleCounter {
             if(prob>max){
                 max = prob;
             }
-            if(prob>0.5){
+            if(prob>0.2){
                 count++;
                 double cx = table.get(0, i)[0];
                 double cy = table.get(1, i)[0];
@@ -55,12 +53,16 @@ public class PeopleCounter {
                 scores.add((float)prob);
             }
         }
+        if (boxes.isEmpty()) {
+            System.out.println(max);
+            return 0;
+        }
         MatOfRect2d boxesMat = new MatOfRect2d();
         boxesMat.fromList(boxes);
         MatOfFloat matOfFloat = new MatOfFloat();
         matOfFloat.fromList(scores);
         MatOfInt indices = new MatOfInt();
-        Dnn.NMSBoxes(boxesMat , matOfFloat , 0.5f , 0.45f , indices);
+        Dnn.NMSBoxes(boxesMat , matOfFloat , 0.2f , 0.45f , indices);
         int[] kept = indices.toArray();
         for (int k : kept) {
             Rect2d b = boxes.get(k);
@@ -68,8 +70,10 @@ public class PeopleCounter {
             double realY = (b.y - padtop) / scale;
             double realW = b.width / scale;
             double realH = b.height / scale;
+            Imgproc.rectangle(frame, new Point(realX, realY), new Point(realX + realW, realY + realH), new Scalar(0, 255, 0), 2);
+            Imgproc.putText(frame, String.format("%.2f", scores.get(k)), new Point(realX, realY + 20), Imgproc.FONT_HERSHEY_SIMPLEX, 0.7, new Scalar(0, 255, 0), 2);
         }
-        System.out.println(max);
+        Imgcodecs.imwrite("boxes.jpg", frame);
         return (int)indices.total();
     }
 }
