@@ -6,6 +6,7 @@ import org.opencv.core.Core;
 import org.opencv.imgcodecs.Imgcodecs;
 
 
+
 public class Main {
     public static void main(String[] args) throws InterruptedException {
         OpenCV.loadLocally();
@@ -30,8 +31,10 @@ public class Main {
                }
                if(peopleCounter.count(mat)>usualPeople){
                    streak++;
-                   if (streak==2){
-                       System.out.println("change");
+                   if (streak==2) {
+                       if (System.currentTimeMillis() - lastChange == 10_000) {
+                           System.out.println("change");
+                       }
                    }
                }else{
                    streak=0;
