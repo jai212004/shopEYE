@@ -29,7 +29,6 @@ public class PeopleCounter {
         Core.copyMakeBorder(resized , padded , padtop , 0 , padleft, 0 , Core.BORDER_CONSTANT, new Scalar(114 , 114 , 114));
         int count = 0;
         Mat blob = Dnn.blobFromImage(padded , 1.0/255 , new Size(640 , 640), new Scalar(0 , 0 , 0) , true , false);
-        Imgcodecs.imwrite("padded.jpg", padded);
         net.setInput(blob);
         Mat output = net.forward();
         Mat table = output.reshape(1 , 84);
@@ -54,7 +53,6 @@ public class PeopleCounter {
             }
         }
         if (boxes.isEmpty()) {
-            System.out.println(max);
             return 0;
         }
         MatOfRect2d boxesMat = new MatOfRect2d();
@@ -73,7 +71,6 @@ public class PeopleCounter {
             Imgproc.rectangle(frame, new Point(realX, realY), new Point(realX + realW, realY + realH), new Scalar(0, 255, 0), 2);
             Imgproc.putText(frame, String.format("%.2f", scores.get(k)), new Point(realX, realY + 20), Imgproc.FONT_HERSHEY_SIMPLEX, 0.7, new Scalar(0, 255, 0), 2);
         }
-        Imgcodecs.imwrite("boxes.jpg", frame);
         return (int)indices.total();
     }
 }
