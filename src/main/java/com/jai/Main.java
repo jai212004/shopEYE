@@ -18,6 +18,7 @@ public class Main {
         for (int i = 0; i < 5; i++) {
             frameGrabber.grab(camFrame);
         }
+        int usualPeople = 2;
         System.out.println(peopleCounter.count(camFrame));
         if(frameGrabber.isOpened()){
             Mat mat = new Mat();
@@ -26,7 +27,6 @@ public class Main {
                if(!frameGrabber.grab(mat)){
                    break;
                }
-               int usualPeople = 2;
                if(peopleCounter.count(mat)>usualPeople){
                    streak++;
                    if (streak==2){
