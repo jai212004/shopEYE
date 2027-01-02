@@ -32,7 +32,7 @@ public class Main {
                if(peopleCounter.count(mat)>usualPeople){
                    streak++;
                    if (streak==2) {
-                       if (System.currentTimeMillis() - lastChange == 10_000) {
+                       if (System.currentTimeMillis() - lastChange >= 10_000) {
                            System.out.println("change");
                        }
                    }
