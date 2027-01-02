@@ -18,12 +18,12 @@ public class Main {
         for (int i = 0; i < 5; i++) {
             frameGrabber.grab(camFrame);
         }
-        int usualPeople = 0;
+        int usualPeople = 2;
         System.out.println(peopleCounter.count(camFrame));
         if(frameGrabber.isOpened()){
             Mat mat = new Mat();
             int streak = 0;
-            long lastChange = 10_000;
+            long lastChange = 0;
            while (true){
                if(!frameGrabber.grab(mat)){
                    break;
