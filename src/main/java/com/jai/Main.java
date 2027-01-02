@@ -34,6 +34,7 @@ public class Main {
                    if (streak==2) {
                        if (System.currentTimeMillis() - lastChange >= 10_000) {
                            System.out.println("change");
+                           lastChange=System.currentTimeMillis();
                        }
                    }
                }else{
