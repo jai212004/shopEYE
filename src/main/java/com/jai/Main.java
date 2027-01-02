@@ -26,7 +26,8 @@ public class Main {
                if(!frameGrabber.grab(mat)){
                    break;
                }
-               if(peopleCounter.count(mat)>2){
+               int usualPeople = 2;
+               if(peopleCounter.count(mat)>usualPeople){
                    streak++;
                    if (streak==2){
                        System.out.println("change");
